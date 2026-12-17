@@ -18,11 +18,11 @@ Abre la URL que indique el comando (normalmente `http://localhost:3000`).
 2. **Settings → Pages → Build and deployment**
 3. Source: **Deploy from a branch**
 4. Branch: `main` (o la rama principal) — carpeta **`/ (root)`**
-5. Espera unos minutos y abre la URL publicada (`https://<usuario>.github.io/<repo>/`).
+5. Espera unos minutos y abre la URL publicada:
+
+   **https://danielnavas34.github.io/liga-social-tenis-algeciras/**
 
 El archivo [`.nojekyll`](.nojekyll) evita que Jekyll ignore rutas con guiones bajos.
-
-Actualiza en [`index.html`](index.html) la meta `og:url` con la URL final del sitio.
 
 ---
 
