@@ -1,0 +1,130 @@
+/**
+ * Scroll horizontal + columnas POS/JUGADOR fijas sin solaparse en móvil.
+ */
+
+/** @param {HTMLElement} table */
+function measureTextWidth(table, text, referenceCell) {
+  const probe = document.createElement("span");
+  probe.textContent = text;
+  probe.style.cssText =
+    "position:absolute;left:-9999px;top:0;white-space:nowrap;visibility:hidden;";
+  if (referenceCell) {
+    const style = getComputedStyle(referenceCell);
+    probe.style.font = style.font;
+    probe.style.letterSpacing = style.letterSpacing;
+  }
+  table.appendChild(probe);
+  const w = probe.offsetWidth;
+  probe.remove();
+  return w;
+}
+
+/** @param {HTMLElement} table */
+function syncStickyNameWidth(table) {
+  const bodyNames = table.querySelectorAll("tbody .sticky-col--name");
+  const headName = table.querySelector("thead .sticky-col--name");
+  if (!bodyNames.length) return;
+
+  const isGroup = table.classList.contains("standings-table--group");
+  const mobile = window.matchMedia("(max-width: 639px)").matches;
+  const ref = bodyNames[0];
+
+  let maxContent = 0;
+  bodyNames.forEach((cell) => {
+    const text = cell.textContent?.trim() ?? "";
+    maxContent = Math.max(maxContent, measureTextWidth(table, text, ref));
+  });
+
+  if (headName) {
+    const headerText = headName.textContent?.trim() ?? "JUGADOR";
+    maxContent = Math.max(maxContent, measureTextWidth(table, headerText, headName));
+  }
+
+  const padding = mobile ? 14 : 20;
+  let cap;
+  if (!mobile) {
+    cap = isGroup ? 190 : 256;
+  } else if (isGroup) {
+    cap = Math.min(96, Math.floor(window.innerWidth * 0.3));
+  } else {
+    cap = Math.min(118, Math.floor(window.innerWidth * 0.36));
+  }
+
+  const w = Math.max(48, Math.min(Math.ceil(maxContent + padding), cap));
+  table.style.setProperty("--sticky-name-w", `${w}px`);
+}
+
+/** @param {HTMLElement} table */
+function syncStickyOffsets(table) {
+  const posCells = table.querySelectorAll(".sticky-col--pos");
+  if (!posCells.length) return;
+
+  syncStickyNameWidth(table);
+
+  let maxPos = 0;
+  posCells.forEach((cell) => {
+    maxPos = Math.max(maxPos, cell.getBoundingClientRect().width);
+  });
+
+  const posW = Math.ceil(maxPos);
+  if (posW > 0) {
+    table.style.setProperty("--sticky-pos-w", `${posW}px`);
+  }
+}
+
+/** @param {HTMLElement} container */
+function wireScrollContainer(container) {
+  const table = container.querySelector(".standings-table");
+  if (!table) return;
+
+  const updateScrollState = () => {
+    const needsScroll = container.scrollWidth > container.clientWidth + 2;
+    container.classList.toggle("can-scroll", needsScroll);
+    container.classList.toggle("is-scrolled", container.scrollLeft > 4);
+  };
+
+  const remeasure = () => {
+    syncStickyOffsets(table);
+    updateScrollState();
+  };
+
+  remeasure();
+  container.addEventListener("scroll", updateScrollState, { passive: true });
+  window.addEventListener("resize", remeasure);
+
+  if (typeof ResizeObserver !== "undefined") {
+    const ro = new ResizeObserver(remeasure);
+    ro.observe(table);
+    posCellsObserve(table, ro);
+  }
+}
+
+/** @param {HTMLElement} table @param {ResizeObserver} ro */
+function posCellsObserve(table, ro) {
+  table.querySelectorAll(".sticky-col--pos, .sticky-col--name").forEach((el) => {
+    ro.observe(el);
+  });
+}
+
+export function initResponsiveTables() {
+  document.querySelectorAll("[data-scroll-hint]").forEach((container) => {
+    if (container.dataset.tableWired === "1") {
+      const table = container.querySelector(".standings-table");
+      if (table) syncStickyOffsets(table);
+      return;
+    }
+    container.dataset.tableWired = "1";
+    wireScrollContainer(container);
+  });
+}
+
+document.addEventListener("click", (event) => {
+  if (event.target instanceof Element && event.target.closest(".accordion__trigger")) {
+    window.requestAnimationFrame(() => {
+      window.setTimeout(initResponsiveTables, 280);
+    });
+  }
+});
+
+/** @deprecated alias */
+export const initScrollHints = initResponsiveTables;

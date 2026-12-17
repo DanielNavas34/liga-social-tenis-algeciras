@@ -1,0 +1,113 @@
+.site-header {
+  position: relative;
+  padding: var(--space-lg);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-card);
+  transition:
+    box-shadow var(--transition-base),
+    transform var(--transition-base);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-header:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+.site-header__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  text-align: center;
+}
+
+@media (min-width: 640px) {
+  .site-header__inner {
+    flex-direction: row;
+    text-align: left;
+    align-items: center;
+    gap: var(--space-xl);
+  }
+}
+
+.site-header__logo {
+  width: auto;
+  height: clamp(64px, 14vw, var(--header-logo-max));
+  object-fit: contain;
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+html.motion-ready .site-header__logo {
+  animation: fadeUp 0.55s ease forwards 0.05s;
+}
+
+.site-header__club {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-brand);
+}
+
+.site-header__title {
+  margin: var(--space-xs) 0 0;
+  font-size: clamp(1.65rem, 4.5vw, 2.35rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--color-text);
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+html.motion-ready .site-header__title {
+  animation: fadeUp 0.55s ease forwards 0.12s;
+}
+
+.site-header__subtitle {
+  margin: var(--space-sm) 0 0;
+  font-size: clamp(0.9rem, 2.2vw, 1.05rem);
+  font-weight: 500;
+  color: var(--color-text-muted);
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+html.motion-ready .site-header__subtitle {
+  animation: fadeUp 0.55s ease forwards 0.2s;
+}
+
+.site-header__season {
+  display: inline-block;
+  margin-top: var(--space-md);
+  padding: var(--space-xs) var(--space-md);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--color-brand);
+  background: var(--color-brand-soft);
+  border: 1px solid var(--color-brand-muted);
+  border-radius: var(--radius-full);
+}
+
+.court-lines {
+  position: absolute;
+  bottom: 0;
+  left: var(--space-lg);
+  right: var(--space-lg);
+  height: 2px;
+  background: var(--color-brand);
+  opacity: 0.35;
+  border-radius: var(--radius-full);
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,119 @@
+/* Efectos sutiles — minimal */
+
+html.motion-ready .main-content {
+  animation: contentFade 0.45s ease backwards 0.15s;
+}
+
+@keyframes contentFade {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.panel {
+  transition:
+    box-shadow var(--transition-base),
+    border-color var(--transition-fast);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .panel:hover {
+    box-shadow: var(--shadow-card-hover);
+  }
+}
+
+.table-scroll.can-scroll .table-scroll__hint {
+  animation: hintPulse 2.5s ease-in-out infinite;
+}
+
+@keyframes hintPulse {
+  0%,
+  100% {
+    opacity: 0.65;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+html.reduce-motion .table-scroll.can-scroll .table-scroll__hint {
+  animation: none;
+}
+
+/* —— 3) Cross-fade entre pestañas General / Grupos —— */
+.panels-stage {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+}
+
+.panels-stage > div {
+  grid-row: 1;
+  grid-column: 1;
+  min-width: 0;
+}
+
+.panels-stage [role="tabpanel"] {
+  transition:
+    opacity 200ms ease,
+    transform 200ms ease,
+    visibility 200ms ease;
+}
+
+.panels-stage [role="tabpanel"].is-hidden {
+  display: block !important;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  position: absolute;
+  width: 100%;
+  inset: 0;
+  transform: translateY(6px);
+}
+
+.panels-stage [role="tabpanel"]:not(.is-hidden) {
+  opacity: 1;
+  visibility: visible;
+  position: relative;
+  transform: translateY(0);
+  z-index: 1;
+}
+
+.panels-stage [role="tabpanel"].panel--leave {
+  opacity: 0;
+  transform: translateY(-4px);
+  position: absolute;
+  width: 100%;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.panels-stage [role="tabpanel"].panel--enter {
+  opacity: 0 !important;
+  transform: translateY(6px) !important;
+}
+
+html.reduce-motion .panels-stage [role="tabpanel"] {
+  transition: none;
+}
+
+/* —— 1) Micro-interacción PTS —— */
+@media (hover: hover) and (pointer: fine) {
+  .standings-row__pts strong {
+    display: inline-block;
+    transition: transform 160ms cubic-bezier(0.34, 1.2, 0.64, 1);
+    transform-origin: center;
+  }
+
+  .standings-row__pts:hover strong,
+  .standings-row__pts:focus-within strong {
+    transform: scale(1.1);
+    color: var(--color-brand-hover);
+  }
+}

@@ -1,0 +1,13 @@
+/** @param {string} s */
+export function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+/** Valores en atributos HTML */
+export function escapeAttr(s) {
+  return escapeHtml(s).replace(/'/g, "&#39;");
+}

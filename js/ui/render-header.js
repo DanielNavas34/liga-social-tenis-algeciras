@@ -1,0 +1,31 @@
+import { SITE } from "../site-config.js";
+import { escapeAttr, escapeHtml } from "./escape.js";
+
+/**
+ * @param {HTMLElement} root
+ */
+export function renderHeader(root) {
+  root.innerHTML = `
+    <header class="site-header" data-animate="header">
+      <div class="site-header__inner">
+        <div class="site-header__brand">
+          <img
+            class="site-header__logo"
+            src="${escapeAttr(SITE.logoSrc)}"
+            alt="${escapeAttr(SITE.logoAlt)}"
+            width="120"
+            height="120"
+            decoding="async"
+          />
+        </div>
+        <div class="site-header__text">
+          <p class="site-header__club">${escapeHtml(SITE.clubName)}</p>
+          <h1 class="site-header__title">${escapeHtml(SITE.leagueTitle)}</h1>
+          <p class="site-header__subtitle">${escapeHtml(SITE.subtitle)}</p>
+          <span class="site-header__season" aria-label="Temporada">${escapeHtml(SITE.season)}</span>
+        </div>
+      </div>
+      <div class="court-lines" aria-hidden="true"></div>
+    </header>
+  `;
+}

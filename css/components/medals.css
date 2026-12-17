@@ -1,0 +1,17 @@
+.medal {
+  display: inline-flex;
+  vertical-align: middle;
+  margin-right: var(--space-xs);
+}
+
+.medal--gold {
+  color: var(--color-gold-400);
+}
+
+.medal--silver {
+  color: var(--color-silver);
+}
+
+.medal--bronze {
+  color: var(--color-bronze);
+}
