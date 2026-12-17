@@ -60,3 +60,38 @@
   outline: 2px solid var(--color-brand);
   outline-offset: 2px;
 }
+
+@media (max-width: 639px) {
+  .site-footer {
+    padding-top: var(--space-md);
+  }
+
+  .site-footer__text {
+    font-size: 0.75rem;
+    line-height: 1.45;
+  }
+
+  .site-footer__credit {
+    margin-top: var(--space-sm);
+    gap: 0.25rem 0.35rem;
+    font-size: 0.65rem;
+    font-weight: 400;
+    opacity: 0.85;
+  }
+
+  .site-footer__linkedin {
+    padding: 0.2rem;
+    color: var(--color-text-muted);
+  }
+
+  .site-footer__linkedin svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  .site-footer__linkedin:hover {
+    color: #0a66c2;
+    background: transparent;
+    opacity: 1;
+  }
+}
