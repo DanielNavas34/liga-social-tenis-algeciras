@@ -19,8 +19,8 @@ function measureTextWidth(table, text, referenceCell) {
   return w;
 }
 
-/** @param {HTMLElement} table */
-function syncStickyNameWidth(table) {
+/** @param {HTMLElement} table @param {number} posW */
+function syncStickyNameWidth(table, posW) {
   const bodyNames = table.querySelectorAll("tbody .sticky-col--name");
   const headName = table.querySelector("thead .sticky-col--name");
   if (!bodyNames.length) return;
@@ -40,14 +40,17 @@ function syncStickyNameWidth(table) {
     maxContent = Math.max(maxContent, measureTextWidth(table, headerText, headName));
   }
 
-  const padding = mobile ? 14 : 20;
+  const padding = mobile ? 16 : 20;
   let cap;
   if (!mobile) {
     cap = isGroup ? 190 : 256;
-  } else if (isGroup) {
-    cap = Math.min(96, Math.floor(window.innerWidth * 0.3));
   } else {
-    cap = Math.min(118, Math.floor(window.innerWidth * 0.36));
+    const scroll = table.closest(".table-scroll");
+    const viewW = scroll?.clientWidth ?? window.innerWidth;
+    const minStatsPeek = isGroup ? 76 : 84;
+    const maxByViewport = viewW - posW - minStatsPeek;
+    const identityBudget = Math.floor(viewW * (isGroup ? 0.56 : 0.58));
+    cap = Math.max(108, Math.min(identityBudget - posW, maxByViewport));
   }
 
   const w = Math.max(48, Math.min(Math.ceil(maxContent + padding), cap));
@@ -59,17 +62,15 @@ function syncStickyOffsets(table) {
   const posCells = table.querySelectorAll(".sticky-col--pos");
   if (!posCells.length) return;
 
-  syncStickyNameWidth(table);
-
   let maxPos = 0;
   posCells.forEach((cell) => {
     maxPos = Math.max(maxPos, cell.getBoundingClientRect().width);
   });
 
-  const posW = Math.ceil(maxPos);
-  if (posW > 0) {
-    table.style.setProperty("--sticky-pos-w", `${posW}px`);
-  }
+  const posW = Math.ceil(maxPos) || 44;
+  table.style.setProperty("--sticky-pos-w", `${posW}px`);
+
+  syncStickyNameWidth(table, posW);
 }
 
 /** @param {HTMLElement} container */

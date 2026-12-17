@@ -99,6 +99,41 @@
   .standings-table--group .standings-row th {
     padding: 0.4rem 0.25rem;
   }
+
+  .sticky-col--pos {
+    z-index: 5;
+  }
+
+  .sticky-col--name {
+    z-index: 4;
+  }
+
+  .standings-table thead .sticky-col--pos {
+    z-index: 9;
+  }
+
+  .standings-table thead .sticky-col--name {
+    z-index: 8;
+  }
+
+  .sticky-col--name .standings-row__name {
+    white-space: normal;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .table-scroll.can-scroll .sticky-col--pos {
+    box-shadow: 4px 0 10px -6px rgba(15, 23, 42, 0.14);
+  }
+
+  .table-scroll.can-scroll .sticky-col--name::after {
+    right: -20px;
+    width: 20px;
+  }
 }
 
 .standings-table--group {
