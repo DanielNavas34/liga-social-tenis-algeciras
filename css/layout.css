@@ -29,3 +29,34 @@
   font-size: 0.8rem;
   color: var(--color-text-muted);
 }
+
+.site-footer__credit {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.5rem;
+  margin: var(--space-md) 0 0;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.site-footer__linkedin {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.35rem;
+  color: #0a66c2;
+  border-radius: var(--radius-sm, 6px);
+  transition: color var(--transition-fast), background var(--transition-fast);
+}
+
+.site-footer__linkedin:hover {
+  color: #004182;
+  background: rgba(10, 102, 194, 0.1);
+}
+
+.site-footer__linkedin:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 2px;
+}
