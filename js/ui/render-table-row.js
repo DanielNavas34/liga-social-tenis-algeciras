@@ -28,6 +28,8 @@ export function rowHtml(p, mode, rowIndex) {
         <td class="num">${p.juegosPerdidos}</td>
         <td class="num">${sg}</td>
         <td class="num">${sp}</td>
+        <td class="num">${p.puntosGanados}</td>
+        <td class="num">${p.puntosParticipacion}</td>
         <td class="num standings-row__pts"><strong>${p.puntos}</strong></td>
       </tr>
     `;

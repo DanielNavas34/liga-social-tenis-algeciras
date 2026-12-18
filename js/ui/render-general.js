@@ -1,4 +1,5 @@
 import { rowHtml } from "./render-table-row.js";
+import { generalTableHeadHtml } from "./table-head-general.js";
 
 /**
  * @param {HTMLElement} root
@@ -18,19 +19,9 @@ export function renderGeneralPanel(root, standings) {
       </div>
       <div class="table-scroll" data-scroll-hint>
         <p class="table-scroll__hint" aria-hidden="true">Desliza para ver más columnas →</p>
-        <table class="standings-table">
+        <table class="standings-table standings-table--general">
           <caption class="visually-hidden">Clasificación general de la Liga Social</caption>
-          <thead>
-            <tr>
-              <th scope="col" class="sticky-col sticky-col--pos">POS</th>
-              <th scope="col" class="sticky-col sticky-col--pos-name sticky-col--name">JUGADOR</th>
-              <th scope="col">JUEGOS GAN</th>
-              <th scope="col">JUEGOS PER</th>
-              <th scope="col">SETS GAN</th>
-              <th scope="col" title="Segunda cifra del cuadro oficial (ver README)">SETS PER</th>
-              <th scope="col">PUNTOS TOTALES</th>
-            </tr>
-          </thead>
+          ${generalTableHeadHtml()}
           <tbody id="general-tbody">
             ${standings.map((p, i) => rowHtml(p, "general", i)).join("")}
           </tbody>

@@ -1,4 +1,5 @@
 import { rowHtml } from "./render-table-row.js";
+import { groupTableHeadHtml } from "./table-head-group.js";
 import { escapeAttr, escapeHtml } from "./escape.js";
 
 /**
@@ -40,19 +41,7 @@ export function renderGroupsPanel(root, { grupos, getStandings }) {
                 <p class="table-scroll__hint" aria-hidden="true">Desliza para ver más columnas →</p>
                 <table class="standings-table standings-table--group">
                   <caption class="visually-hidden">${escapeHtml(g.label)} — clasificación</caption>
-                  <thead>
-                    <tr>
-                      <th scope="col" class="sticky-col sticky-col--pos">POS</th>
-                      <th scope="col" class="sticky-col sticky-col--pos-name sticky-col--name">JUGADOR</th>
-                      <th scope="col">JG</th>
-                      <th scope="col">JP</th>
-                      <th scope="col">SG</th>
-                      <th scope="col">SP</th>
-                      <th scope="col" title="Puntos ganados">PG</th>
-                      <th scope="col" title="Puntos participación">PP</th>
-                      <th scope="col">PTS</th>
-                    </tr>
-                  </thead>
+                  ${groupTableHeadHtml()}
                   <tbody data-grupo-tbody="${g.id}">
                     ${standings.map((p, i) => rowHtml(p, "group", i)).join("")}
                   </tbody>

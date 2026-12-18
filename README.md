@@ -48,7 +48,7 @@ Cada jugador tiene esta forma:
 ```
 
 - **Clasificación general:** orden y columnas SETS según el **cuadro oficial** en [`js/data/general-official.js`](js/data/general-official.js) (48 posiciones fijas). Los juegos y puntos totales salen de `competition.js`.
-- **Clasificación por grupos:** se filtra por `grupoId` y se ordena por puntos y desempate (`TIE_BREAK_ORDER`).
+- **Clasificación por grupos:** orden fijo en [`js/data/groups-official.js`](js/data/groups-official.js) (como el cartel). Las cifras salen de `competition.js`.
 
 No hace falta editar el HTML para cambiar nombres ni puntuaciones.
 
@@ -90,19 +90,11 @@ Los datos por jugador (juegos, PG, PP, etc.) siguen en `competition.js`.
 
 ---
 
-## Criterio de desempate (solo grupos)
+## Actualizar clasificación por grupos (orden del cartel)
 
-En [`js/site-config.js`](js/site-config.js) → `TIE_BREAK_ORDER`:
+Si cambia el cuadro de un **GRUPO 1–4**, edita la lista de `playerId` en [`js/data/groups-official.js`](js/data/groups-official.js) y las cifras en [`js/data/competition.js`](js/data/competition.js).
 
-Orden actual (de mayor a menor prioridad):
-
-1. `puntos`
-2. `setsBalance` (sets ganados − sets perdidos)
-3. `juegosBalance`
-4. `setsGanados`
-5. `nombre` (alfabético)
-
-**Sustituye este orden cuando exista el reglamento oficial** de la liga.
+El objeto `TIE_BREAK_ORDER` en `site-config.js` solo se usa internamente si en el futuro se vuelve a calcular el orden; **la web publicada sigue el cartel**, no un desempate inventado.
 
 ---
 

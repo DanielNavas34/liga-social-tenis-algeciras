@@ -136,8 +136,32 @@
   }
 }
 
+.standings-table--general {
+  min-width: 760px;
+}
+
 .standings-table--group {
   min-width: 720px;
+}
+
+.standings-table--general .standings-thead__bands th {
+  font-size: 0.62rem;
+  letter-spacing: 0.06em;
+  padding: 0.4rem 0.35rem;
+}
+
+.standings-table--general .standings-thead__subs th {
+  font-size: 0.6rem;
+  padding: 0.35rem 0.3rem;
+  border-top: none;
+  background: #eef2f8;
+  color: var(--color-brand);
+}
+
+@media (max-width: 639px) {
+  .standings-table--general {
+    min-width: 38rem;
+  }
 }
 
 .standings-table thead th {

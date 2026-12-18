@@ -42,6 +42,36 @@ export function buildGeneralStandingsOfficial(raw, official) {
 }
 
 /**
+ * Clasificación de grupo según orden del cartel oficial.
+ * @param {import('./types.js').PlayerRaw[]} raw
+ * @param {string} grupoId
+ * @param {string[]} officialOrder playerId en orden (pos 1 → N)
+ */
+export function buildGroupStandingsOfficial(raw, grupoId, officialOrder) {
+  const byId = new Map(
+    normalizePlayers(raw)
+      .filter((p) => p.grupoId === grupoId)
+      .map((p) => [p.id, p]),
+  );
+  const missing = [];
+
+  const ranked = officialOrder.map((playerId, index) => {
+    const player = byId.get(playerId);
+    if (!player) {
+      missing.push(playerId);
+      return null;
+    }
+    return { ...player, pos: index + 1 };
+  });
+
+  if (missing.length) {
+    console.warn(`Clasificación ${grupoId}: jugadores no encontrados:`, missing);
+  }
+
+  return ranked.filter(Boolean);
+}
+
+/**
  * @param {import('./types.js').PlayerRaw[]} raw
  * @param {string} grupoId
  * @param {import('./types.js').TieBreakKey[]} tieBreakOrder

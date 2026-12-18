@@ -1,7 +1,8 @@
 import { PLAYERS } from "./data/competition.js";
-import { GRUPOS, SITE, TIE_BREAK_ORDER } from "./site-config.js";
+import { GRUPOS, SITE } from "./site-config.js";
 import { GENERAL_OFFICIAL } from "./data/general-official.js";
-import { buildGeneralStandingsOfficial, buildGroupStandings } from "./domain/standings.js";
+import { GROUPS_OFFICIAL } from "./data/groups-official.js";
+import { buildGeneralStandingsOfficial, buildGroupStandingsOfficial } from "./domain/standings.js";
 import { renderHeader } from "./ui/render-header.js";
 import { renderTabs } from "./ui/render-tabs.js";
 import { renderGeneralPanel, filterGeneralRows } from "./ui/render-general.js";
@@ -44,7 +45,7 @@ if (contentRoot) {
   if (mountGrupos) {
     renderGroupsPanel(mountGrupos, {
       grupos: [...GRUPOS].sort((a, b) => a.orden - b.orden),
-      getStandings: (id) => buildGroupStandings(PLAYERS, id, TIE_BREAK_ORDER),
+      getStandings: (id) => buildGroupStandingsOfficial(PLAYERS, id, GROUPS_OFFICIAL[id] ?? []),
     });
   }
 }
