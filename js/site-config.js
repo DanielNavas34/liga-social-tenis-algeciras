@@ -7,6 +7,8 @@ export const SITE = {
   clubName: "ALGECIRAS CLUB DE TENIS",
   leagueTitle: "LIGA SOCIAL",
   subtitle: "CLASIFICACIÓN GENERAL",
+  /** Fecha de la última subida de datos (formato DD/MM/AAAA) */
+  lastUpdated: "18/12/2026",
   season: "2026/2027",
   /** Ruta relativa; dejar null para solo degradado */
   backgroundImage: null,

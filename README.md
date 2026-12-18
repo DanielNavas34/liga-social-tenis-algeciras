@@ -78,6 +78,7 @@ Opcional: añade estilo de acento en [`css/components/accordion.css`](css/compon
 En [`js/site-config.js`](js/site-config.js) → objeto `SITE`:
 
 - `season`: por ejemplo `"2026/2027"`
+- `lastUpdated`: fecha visible bajo el título, formato `"18/12/2026"`
 - `clubName`, `leagueTitle`, `subtitle`
 
 ---

@@ -81,6 +81,14 @@ html.motion-ready .site-header__subtitle {
   animation: fadeUp 0.55s ease forwards 0.2s;
 }
 
+.site-header__updated {
+  margin: 0.35rem 0 0;
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+  letter-spacing: 0.02em;
+}
+
 .site-header__season {
   display: inline-block;
   margin-top: var(--space-md);
