@@ -1,9 +1,14 @@
 import { GENERAL_SUITE_DISPLAY } from "../data/general-suite-display.js";
 import { generalLeaderboardListHtml } from "./render-suite-general.js";
+import { podiumHtml } from "./render-podium.js";
 
 /** @param {HTMLElement} root */
 export function renderGeneralPanel(root) {
   const count = GENERAL_SUITE_DISPLAY.length;
+  const topThree = GENERAL_SUITE_DISPLAY.slice(0, 3).map((p, i) => ({
+    ...p,
+    pos: i + 1,
+  }));
   root.innerHTML = `
     <section
       id="panel-general"
@@ -11,6 +16,7 @@ export function renderGeneralPanel(root) {
       role="tabpanel"
       aria-labelledby="tab-general"
     >
+      ${podiumHtml(topThree)}
       <div class="panel__toolbar">
         <p class="panel__meta">${count} jugadores · clasificación global (todos)</p>
         <div id="search-slot-general"></div>

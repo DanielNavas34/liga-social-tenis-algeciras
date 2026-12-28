@@ -1,9 +1,13 @@
 import { escapeAttr, escapeHtml } from "./escape.js";
 import { playerInitials } from "./player-initials.js";
-import { winMetaHtml } from "../domain/win-rate.js";
+import { suiteWinBarHtml } from "./suite-bar.js";
 
 /**
- * @param {import('../domain/types.js').RankedPlayer[]} topThree — pos 1, 2, 3
+ * @typedef {{ playerId: string; nombre: string; winPct: number; puntos: number; pos: number }} PodiumEntry
+ */
+
+/**
+ * @param {PodiumEntry[]} topThree — posiciones 1, 2 y 3
  */
 export function podiumHtml(topThree) {
   const ordered = [
@@ -20,14 +24,17 @@ export function podiumHtml(topThree) {
       const medal =
         place === 1 ? "gold" : place === 2 ? "silver" : place === 3 ? "bronze" : "";
       return `
-        <article class="podium-card podium-card--${place}" data-player-id="${escapeAttr(p.id)}">
+        <article class="podium-card podium-card--${place}" data-player-id="${escapeAttr(p.playerId)}">
           <div class="podium-card__avatar podium-card__avatar--${medal}" aria-hidden="true">
             ${escapeHtml(playerInitials(p.nombre))}
           </div>
           <p class="podium-card__place">${place}º</p>
           <h3 class="podium-card__name">${escapeHtml(p.nombre)}</h3>
           <p class="podium-card__pts"><strong>${p.puntos}</strong> pts</p>
-          ${winMetaHtml(p, "general")}
+          <div class="standings-row__win podium-card__win">
+            ${suiteWinBarHtml(p.winPct, p.pos)}
+            <span class="win-bar__pct">${p.winPct}%</span>
+          </div>
         </article>
       `;
     })
