@@ -1,11 +1,9 @@
-import { rowHtml } from "./render-table-row.js";
-import { generalTableHeadHtml } from "./table-head-general.js";
+import { GENERAL_SUITE_DISPLAY } from "../data/general-suite-display.js";
+import { generalLeaderboardListHtml } from "./render-suite-general.js";
 
-/**
- * @param {HTMLElement} root
- * @param {import('../domain/types.js').RankedPlayer[]} standings
- */
-export function renderGeneralPanel(root, standings) {
+/** @param {HTMLElement} root */
+export function renderGeneralPanel(root) {
+  const count = GENERAL_SUITE_DISPLAY.length;
   root.innerHTML = `
     <section
       id="panel-general"
@@ -14,19 +12,12 @@ export function renderGeneralPanel(root, standings) {
       aria-labelledby="tab-general"
     >
       <div class="panel__toolbar">
-        <p class="panel__meta">${standings.length} jugadores · clasificación global</p>
+        <p class="panel__meta">${count} jugadores · clasificación global (todos)</p>
         <div id="search-slot-general"></div>
       </div>
-      <div class="table-scroll" data-scroll-hint>
-        <p class="table-scroll__hint" aria-hidden="true">Desliza para ver más columnas →</p>
-        <table class="standings-table standings-table--general">
-          <caption class="visually-hidden">Clasificación general de la Liga Social</caption>
-          ${generalTableHeadHtml()}
-          <tbody id="general-tbody">
-            ${standings.map((p, i) => rowHtml(p, "general", i)).join("")}
-          </tbody>
-        </table>
-      </div>
+      <ol class="general-lb" id="general-suite-list" aria-label="Clasificación general">
+        ${generalLeaderboardListHtml(GENERAL_SUITE_DISPLAY)}
+      </ol>
       <p id="general-empty" class="panel__empty visually-hidden" role="status">
         No hay jugadores que coincidan con la búsqueda.
       </p>
@@ -40,12 +31,12 @@ export function renderGeneralPanel(root, standings) {
  * @param {(name: string, q: string) => boolean} matchFn
  */
 export function filterGeneralRows(panel, query, matchFn) {
-  const rows = panel.querySelectorAll("#general-tbody tr");
+  const rows = panel.querySelectorAll("#general-suite-list .general-lb__row");
   let visible = 0;
   rows.forEach((row) => {
-    const nameCell = row.querySelector(".standings-row__name");
-    const name = nameCell?.textContent ?? "";
-    const show = matchFn(name, query);
+    const name = row.querySelector(".general-lb__name")?.textContent ?? "";
+    const clean = name.replace(/^\d+\.\s*/, "");
+    const show = matchFn(clean, query);
     row.classList.toggle("is-hidden", !show);
     if (show) visible++;
   });

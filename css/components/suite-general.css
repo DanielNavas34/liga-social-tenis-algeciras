@@ -1,0 +1,196 @@
+/* Clasificación general: formato cartel (barra 10 + %) dentro del panel claro del sitio */
+
+.general-lb {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.general-lb__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  padding: 0.6rem 0.75rem;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  font-size: 0.875rem;
+  transition: background var(--transition-fast), border-color var(--transition-fast);
+}
+
+@media (max-width: 480px) {
+  .general-lb__row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+
+  .general-lb__mid {
+    justify-content: flex-start;
+  }
+
+  .general-lb__pts {
+    text-align: left;
+  }
+}
+
+.general-lb__row--green {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.general-lb__row--cutoff {
+  border-color: var(--win-bar-green, #22a34a);
+  box-shadow: 0 0 0 1px rgba(34, 163, 74, 0.2);
+}
+
+.general-lb__row--blue {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+
+.general-lb__row--muted {
+  background: var(--color-bg-subtle);
+  border-color: var(--color-border);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .general-lb__row:hover {
+    border-color: var(--color-border-strong);
+    background: #f9fafb;
+  }
+
+  .general-lb__row--green:hover {
+    background: #ecfdf5;
+  }
+}
+
+.general-lb__name {
+  font-weight: 600;
+  color: var(--color-text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.general-lb__mid {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  justify-self: end;
+}
+
+.general-lb__pct {
+  font-size: 0.75rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-text-muted);
+  min-width: 2.35rem;
+  text-align: right;
+}
+
+.general-lb__pts {
+  font-weight: 700;
+  font-size: 0.8125rem;
+  white-space: nowrap;
+  text-align: right;
+  justify-self: end;
+}
+
+.general-lb__row--green .general-lb__pts {
+  color: var(--win-bar-green, #22a34a);
+}
+
+.general-lb__row--blue .general-lb__pts {
+  color: var(--color-brand);
+}
+
+.general-lb__row--muted .general-lb__pts {
+  color: var(--color-text-muted);
+}
+
+/* Barras de 10 segmentos (mismas zonas de color que el cartel) */
+.general-lb .suite-bar {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 0.7rem;
+}
+
+.general-lb .suite-bar__seg {
+  width: 4px;
+  height: 100%;
+  border-radius: 1px;
+  background: var(--color-border);
+  transform-origin: bottom center;
+}
+
+.general-lb .suite-bar--green .suite-bar__seg.is-on {
+  background: var(--win-bar-green, #22a34a);
+}
+
+.general-lb .suite-bar--blue .suite-bar__seg.is-on {
+  background: var(--win-bar-blue, #38a3e8);
+}
+
+.general-lb .suite-bar--muted .suite-bar__seg.is-on {
+  background: var(--win-bar-muted-fill, #94a3b8);
+}
+
+html.motion-ready .general-lb .suite-bar--animate .suite-bar__seg.is-on {
+  animation: winSegFill 0.22s cubic-bezier(0.34, 1.15, 0.64, 1) backwards;
+  animation-delay: calc(var(--seg-i, 0) * 0.18s);
+}
+
+html.motion-ready .general-lb__row.row-animate {
+  animation: rowIn 0.4s ease backwards;
+  animation-delay: calc(min(var(--row-index, 0), 18) * 30ms);
+}
+
+.general-lb__row.is-hidden {
+  display: none;
+}
+
+.general-lb__row.suite-row--flash {
+  animation: rowSearchFlash 1s ease;
+}
+
+html.reduce-motion .general-lb__row.suite-row--flash {
+  animation: none;
+  box-shadow: inset 0 0 0 2px var(--color-brand);
+}
+
+/* Separador “Pasan los 6 primeros” (grupos) */
+.general-lb__divider {
+  list-style: none;
+  margin: var(--space-xs) 0;
+  padding: 0.35rem 0.25rem;
+}
+
+.general-lb__divider.is-hidden {
+  display: none;
+}
+
+.general-lb__divider .zone-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  opacity: 0;
+}
+
+.accordion.is-open .general-lb__divider .zone-divider {
+  animation: zoneDividerIn 0.55s ease 0.12s forwards;
+}
+
+html.reduce-motion .accordion.is-open .general-lb__divider .zone-divider {
+  opacity: 1;
+  animation: none;
+}
+
+.general-lb--group {
+  margin-top: var(--space-xs);
+}

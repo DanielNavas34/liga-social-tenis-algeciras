@@ -1,6 +1,6 @@
 /* Efectos sutiles — minimal */
 
-html.motion-ready .main-content {
+html.app-revealed.motion-ready .main-content {
   animation: contentFade 0.45s ease backwards 0.15s;
 }
 
@@ -97,6 +97,22 @@ html.reduce-motion .table-scroll.can-scroll .table-scroll__hint {
 .panels-stage [role="tabpanel"].panel--enter {
   opacity: 0 !important;
   transform: translateY(6px) !important;
+}
+
+.panels-stage--forward [role="tabpanel"].panel--enter {
+  transform: translateX(14px) translateY(0) !important;
+}
+
+.panels-stage--forward [role="tabpanel"].panel--leave {
+  transform: translateX(-10px) translateY(0);
+}
+
+.panels-stage--back [role="tabpanel"].panel--enter {
+  transform: translateX(-14px) translateY(0) !important;
+}
+
+.panels-stage--back [role="tabpanel"].panel--leave {
+  transform: translateX(10px) translateY(0);
 }
 
 html.reduce-motion .panels-stage [role="tabpanel"] {

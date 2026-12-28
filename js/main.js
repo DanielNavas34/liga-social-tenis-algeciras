@@ -1,35 +1,66 @@
-import { PLAYERS } from "./data/competition.js";
 import { GRUPOS, SITE } from "./site-config.js";
-import { GENERAL_OFFICIAL } from "./data/general-official.js";
-import { GROUPS_OFFICIAL } from "./data/groups-official.js";
-import { buildGeneralStandingsOfficial, buildGroupStandingsOfficial } from "./domain/standings.js";
 import { renderHeader } from "./ui/render-header.js";
 import { renderTabs } from "./ui/render-tabs.js";
 import { renderGeneralPanel, filterGeneralRows } from "./ui/render-general.js";
 import { renderGroupsPanel, filterGroupRows } from "./ui/render-groups.js";
 import { renderSearch, matchesSearch } from "./ui/search.js";
+import { highlightFirstMatch } from "./ui/search-highlight.js";
 import { initResponsiveTables } from "./ui/mobile-table.js";
 import {
   initPageMotion,
+  initPageIntro,
   animateVisibleRows,
   prefersReducedMotion,
 } from "./anim/motion.js";
 
-function applySiteBackground() {
-  if (SITE.backgroundImage) {
-    document.documentElement.style.setProperty(
-      "--hero-bg-image",
-      `url("${SITE.backgroundImage}")`,
-    );
-    document.body.classList.add("has-hero-image");
-  }
+/** Misma ruptura que las tablas: ≤639px móvil, ≥640px escritorio. */
+const HERO_VIEW_MEDIA = "(max-width: 639px)";
+
+/** @param {string} src */
+function resolveAssetUrl(src) {
+  return new URL(src, document.baseURI).href;
 }
+
+function getHeroImagePath() {
+  const mobile = window.matchMedia(HERO_VIEW_MEDIA).matches;
+  return mobile ? SITE.backgroundImageMobile : SITE.backgroundImageDesktop;
+}
+
+function isHeroEnabled() {
+  return Boolean(getHeroImagePath());
+}
+
+function applySiteBackground() {
+  document.body.classList.remove("has-hero-image", "hero-view--mobile", "hero-view--desktop");
+
+  const path = getHeroImagePath();
+  if (!path) {
+    document.documentElement.style.removeProperty("--hero-bg-image");
+    return;
+  }
+
+  const mobile = window.matchMedia(HERO_VIEW_MEDIA).matches;
+  document.body.classList.add(mobile ? "hero-view--mobile" : "hero-view--desktop");
+
+  const resolved = resolveAssetUrl(path);
+  const bg = `url("${resolved}")`;
+  document.documentElement.style.setProperty("--hero-bg-image", bg);
+
+  const splashPhoto = document.getElementById("page-splash-photo");
+  if (splashPhoto instanceof HTMLImageElement) {
+    splashPhoto.src = resolved;
+  }
+
+  document.body.classList.add("has-hero-image");
+}
+
+applySiteBackground();
+
+window.matchMedia(HERO_VIEW_MEDIA).addEventListener("change", applySiteBackground);
 
 function setMeta() {
   document.title = `${SITE.leagueTitle} — ${SITE.clubName}`;
 }
-
-const generalStandings = buildGeneralStandingsOfficial(PLAYERS, GENERAL_OFFICIAL);
 
 const headerRoot = document.getElementById("header-root");
 const tabsRoot = document.getElementById("tabs-root");
@@ -41,11 +72,10 @@ if (contentRoot) {
     '<div class="panels-stage" id="panels-stage"><div id="mount-general"></div><div id="mount-grupos"></div></div>';
   const mountGeneral = document.getElementById("mount-general");
   const mountGrupos = document.getElementById("mount-grupos");
-  if (mountGeneral) renderGeneralPanel(mountGeneral, generalStandings);
+  if (mountGeneral) renderGeneralPanel(mountGeneral);
   if (mountGrupos) {
     renderGroupsPanel(mountGrupos, {
       grupos: [...GRUPOS].sort((a, b) => a.orden - b.orden),
-      getStandings: (id) => buildGroupStandingsOfficial(PLAYERS, id, GROUPS_OFFICIAL[id] ?? []),
     });
   }
 }
@@ -59,6 +89,18 @@ function wireSearch() {
   const generalPanel = document.getElementById("panel-general");
   const gruposPanel = document.getElementById("panel-grupos");
 
+  const afterSearch = (commit) => {
+    if (!searchQuery) return;
+    const isGeneral = activePanel === "panel-general";
+    const scope = isGeneral ? generalPanel : gruposPanel;
+    const visible =
+      scope?.querySelectorAll(
+        ".general-lb__row:not(.is-hidden), .standings-row:not(.is-hidden), .suite-row:not(.is-hidden)",
+      ).length ??
+      0;
+    if (commit || visible === 1) highlightFirstMatch(scope);
+  };
+
   const applyFilter = (q) => {
     searchQuery = q;
     if (generalPanel) filterGeneralRows(generalPanel, q, matchesSearch);
@@ -67,7 +109,14 @@ function wireSearch() {
 
   const mountSearch = (slot, inputId) => {
     if (!slot) return;
-    renderSearch(slot, { onQuery: applyFilter, inputId });
+    renderSearch(slot, {
+      onQuery: (q) => {
+        applyFilter(q);
+        afterSearch(false);
+      },
+      onCommit: () => afterSearch(true),
+      inputId,
+    });
     const input = slot.querySelector(`#${CSS.escape(inputId)}`);
     if (input instanceof HTMLInputElement && searchQuery) {
       input.value = searchQuery;
@@ -80,7 +129,7 @@ function wireSearch() {
 
 function afterPanelVisible(panel, isGeneral) {
   if (panel) animateVisibleRows(panel);
-  initResponsiveTables();
+  if (!isGeneral) initResponsiveTables();
   syncSearchInputs(isGeneral);
 }
 
@@ -92,6 +141,7 @@ function showPanel(panelId) {
   const isGeneral = panelId === "panel-general";
   const incoming = isGeneral ? general : grupos;
   const outgoing = isGeneral ? grupos : general;
+  const stage = document.getElementById("panels-stage");
 
   if (prefersReducedMotion() || !outgoing || !incoming) {
     activePanel = panelId;
@@ -102,6 +152,9 @@ function showPanel(panelId) {
     afterPanelVisible(incoming, isGeneral);
     return;
   }
+
+  stage?.classList.remove("panels-stage--forward", "panels-stage--back");
+  stage?.classList.add(isGeneral ? "panels-stage--back" : "panels-stage--forward");
 
   incoming.classList.remove("is-hidden");
   incoming.removeAttribute("hidden");
@@ -134,10 +187,11 @@ if (tabsRoot) {
 }
 
 wireSearch();
-applySiteBackground();
 setMeta();
-initPageMotion();
 
-const generalPanel = document.getElementById("panel-general");
-if (generalPanel) animateVisibleRows(generalPanel);
-initResponsiveTables();
+initPageIntro(isHeroEnabled() ? getHeroImagePath() : null, () => {
+  initPageMotion();
+  const generalPanel = document.getElementById("panel-general");
+  if (generalPanel) animateVisibleRows(generalPanel);
+  initResponsiveTables();
+});

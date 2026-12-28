@@ -37,11 +37,44 @@
     />
 
     <link rel="icon" href="./assets/logos/club-logo.png" type="image/png" />
+    <link
+      rel="preload"
+      href="./assets/images/hero-court-mobile.jpg"
+      as="image"
+      type="image/jpeg"
+      media="(max-width: 639px)"
+    />
+    <link
+      rel="preload"
+      href="./assets/images/hero-court-desktop.jpg"
+      as="image"
+      type="image/jpeg"
+      media="(min-width: 640px)"
+    />
     <link rel="stylesheet" href="./css/main.css" />
 
     <title>Liga Social — Algeciras Club de Tenis</title>
   </head>
   <body>
+    <div class="page-splash" id="page-splash" aria-hidden="true">
+      <picture>
+        <source
+          id="page-splash-source-desktop"
+          media="(min-width: 640px)"
+          srcset="./assets/images/hero-court-desktop.jpg"
+        />
+        <img
+          class="page-splash__photo"
+          id="page-splash-photo"
+          src="./assets/images/hero-court-mobile.jpg"
+          alt=""
+          width="768"
+          height="1024"
+          decoding="async"
+          fetchpriority="high"
+        />
+      </picture>
+    </div>
     <a class="skip-link" href="#main-content">Ir al contenido</a>
 
     <div class="app">

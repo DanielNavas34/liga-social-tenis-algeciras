@@ -30,6 +30,7 @@ body::before {
 }
 
 body.has-hero-image::before {
+  background-color: var(--hero-side-color);
   background-image:
     linear-gradient(
       rgba(248, 250, 252, var(--overlay-opacity)),
@@ -37,8 +38,19 @@ body.has-hero-image::before {
     ),
     var(--hero-bg-image);
   background-size: cover;
-  background-position: center;
+  background-position: center center;
   background-repeat: no-repeat;
+  opacity: 1;
+}
+
+body.hero-view--mobile.has-hero-image::before {
+  background-position: var(--hero-focal-x) var(--hero-focal-y);
+}
+
+@media (min-width: 640px) {
+  body.has-hero-image::before {
+    --overlay-opacity: 0.62;
+  }
 }
 
 html.reduce-motion,

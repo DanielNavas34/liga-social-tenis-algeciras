@@ -86,7 +86,7 @@
   }
 
   .standings-table--group {
-    min-width: 31rem;
+    min-width: 33rem;
     font-size: 0.75rem;
   }
 
@@ -117,13 +117,7 @@
   }
 
   .sticky-col--name .standings-row__name {
-    white-space: normal;
     line-height: 1.25;
-    display: -webkit-box;
-    -webkit-box-orient: vertical;
-    -webkit-line-clamp: 2;
-    overflow: hidden;
-    text-overflow: ellipsis;
   }
 
   .table-scroll.can-scroll .sticky-col--pos {
@@ -213,18 +207,8 @@
   background-color: var(--cell-bg-even);
 }
 
-.standings-row__name {
-  font-weight: 500;
-  text-align: left;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: block;
-  max-width: 100%;
-}
-
 @media (max-width: 639px) {
-  .standings-table--group .standings-row__name {
+  .standings-table--group .standings-row__name-text {
     font-size: 0.75rem;
   }
 }
@@ -279,7 +263,7 @@
 
 .standings-table--group .sticky-col--name {
   width: var(--sticky-name-w, auto);
-  max-width: var(--sticky-name-w, 9.5rem);
+  max-width: var(--sticky-name-w, 10.5rem);
 }
 
 @media (min-width: 640px) {

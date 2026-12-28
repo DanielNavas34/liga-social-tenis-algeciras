@@ -8,10 +8,11 @@ export const SITE = {
   leagueTitle: "LIGA SOCIAL",
   subtitle: "CLASIFICACIÓN GENERAL",
   /** Fecha de la última subida de datos (formato DD/MM/AAAA) */
-  lastUpdated: "18/12/2026",
+  lastUpdated: "28/12/2026",
   season: "2026/2027",
-  /** Ruta relativa; dejar null para solo degradado */
-  backgroundImage: null,
+  /** Fondos ilustrados: vertical (móvil ≤639px) y horizontal (escritorio) */
+  backgroundImageMobile: "./assets/images/hero-court-mobile.jpg",
+  backgroundImageDesktop: "./assets/images/hero-court-desktop.jpg",
   logoSrc: "./assets/logos/club-logo.png",
   logoAlt: "Algeciras Club de Tenis",
   description:

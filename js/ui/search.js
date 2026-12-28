@@ -1,8 +1,12 @@
 /**
  * @param {HTMLElement} root
- * @param {{ onQuery: (query: string) => void; inputId?: string }} options
+ * @param {{
+ *   onQuery: (query: string) => void;
+ *   onCommit?: (query: string) => void;
+ *   inputId?: string;
+ * }} options
  */
-export function renderSearch(root, { onQuery, inputId = "player-search" }) {
+export function renderSearch(root, { onQuery, onCommit, inputId = "player-search" }) {
   root.innerHTML = `
     <div class="search">
       <label class="search__label visually-hidden" for="${inputId}">Buscar jugador</label>
@@ -28,13 +32,23 @@ export function renderSearch(root, { onQuery, inputId = "player-search" }) {
   const clearBtn = root.querySelector(".search__clear");
   let timer = 0;
 
+  const runQuery = (commit) => {
+    const q = input.value.trim();
+    onQuery(q);
+    clearBtn?.classList.toggle("visually-hidden", !q);
+    if (commit && q && onCommit) onCommit(q);
+  };
+
   input.addEventListener("input", () => {
     window.clearTimeout(timer);
-    timer = window.setTimeout(() => {
-      const q = input.value.trim();
-      onQuery(q);
-      clearBtn?.classList.toggle("visually-hidden", !q);
-    }, 150);
+    timer = window.setTimeout(() => runQuery(false), 150);
+  });
+
+  input.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter") return;
+    e.preventDefault();
+    window.clearTimeout(timer);
+    runQuery(true);
   });
 
   clearBtn?.addEventListener("click", () => {

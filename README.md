@@ -118,10 +118,11 @@ El logo oficial está en [`assets/logos/club-logo.png`](assets/logos/club-logo.p
 2. En `site-config.js`:
 
    ```javascript
-   backgroundImage: "./assets/images/hero-background.jpg",
+   backgroundImageMobile: "./assets/images/hero-court-mobile.jpg",
+   backgroundImageDesktop: "./assets/images/hero-court-desktop.jpg",
    ```
 
-Si `backgroundImage` es `null`, se usa solo el degradado animado.
+Si ambas rutas son `null`, se usa solo el fondo claro sin imagen.
 
 ---
 

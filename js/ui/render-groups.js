@@ -1,16 +1,18 @@
-import { rowHtml } from "./render-table-row.js";
-import { groupTableHeadHtml } from "./table-head-group.js";
+import { GROUPS_SUITE_DISPLAY } from "../data/groups-suite-display.js";
+import { groupLeaderboardListHtml } from "./render-leaderboard.js";
+import { animateVisibleRows } from "../anim/motion.js";
 import { escapeAttr, escapeHtml } from "./escape.js";
 
 /**
  * @param {HTMLElement} root
- * @param {{ grupos: { id: string; label: string }[]; getStandings: (id: string) => import('../domain/types.js').RankedPlayer[] }} options
+ * @param {{ grupos: { id: string; label: string }[] }} options
  */
-export function renderGroupsPanel(root, { grupos, getStandings }) {
+export function renderGroupsPanel(root, { grupos }) {
   const sections = grupos
     .map((g) => {
-      const standings = getStandings(g.id);
+      const rows = GROUPS_SUITE_DISPLAY[g.id] ?? [];
       const accent = g.id.replace("grupo-", "");
+      const letter = ["A", "B", "C", "D"][Number(accent) - 1] ?? accent.toUpperCase();
       return `
         <section class="accordion accordion--${accent}" data-grupo-id="${escapeAttr(g.id)}">
           <h3 class="accordion__heading">
@@ -22,7 +24,7 @@ export function renderGroupsPanel(root, { grupos, getStandings }) {
               id="trigger-${escapeAttr(g.id)}"
             >
               <span class="accordion__label">${escapeHtml(g.label)}</span>
-              <span class="accordion__count">${standings.length} jugadores</span>
+              <span class="accordion__count">${rows.length} jugadores · Grupo ${letter}</span>
               <span class="accordion__chevron" aria-hidden="true">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M6 9l6 6 6-6"/>
@@ -37,16 +39,13 @@ export function renderGroupsPanel(root, { grupos, getStandings }) {
             aria-labelledby="trigger-${escapeAttr(g.id)}"
           >
             <div class="accordion__panel-inner">
-              <div class="table-scroll" data-scroll-hint>
-                <p class="table-scroll__hint" aria-hidden="true">Desliza para ver más columnas →</p>
-                <table class="standings-table standings-table--group">
-                  <caption class="visually-hidden">${escapeHtml(g.label)} — clasificación</caption>
-                  ${groupTableHeadHtml()}
-                  <tbody data-grupo-tbody="${g.id}">
-                    ${standings.map((p, i) => rowHtml(p, "group", i)).join("")}
-                  </tbody>
-                </table>
-              </div>
+              <ol
+                class="general-lb general-lb--group"
+                data-grupo-list="${escapeAttr(g.id)}"
+                aria-label="${escapeHtml(g.label)}"
+              >
+                ${groupLeaderboardListHtml(g.id, rows)}
+              </ol>
             </div>
           </div>
         </section>
@@ -100,6 +99,16 @@ function bindAccordions(root) {
         const accordion = btn.closest(".accordion");
         const delay = prefersReducedMotion() ? 0 : ACCORDION_OPEN_MS;
         window.setTimeout(() => {
+          const inner = panel?.querySelector(".accordion__panel-inner");
+          if (inner) {
+            inner.querySelectorAll(".general-lb__row.row-animate").forEach((row) => {
+              row.classList.remove("row-animate");
+            });
+            inner.querySelectorAll(".suite-bar--animate").forEach((bar) => {
+              bar.classList.remove("suite-bar--animate");
+            });
+            animateVisibleRows(inner);
+          }
           accordion?.scrollIntoView({
             behavior: prefersReducedMotion() ? "auto" : "smooth",
             block: "nearest",
@@ -116,17 +125,23 @@ function bindAccordions(root) {
  * @param {(name: string, q: string) => boolean} matchFn
  */
 export function filterGroupRows(panel, query, matchFn) {
-  const bodies = panel.querySelectorAll("[data-grupo-tbody]");
+  const lists = panel.querySelectorAll("[data-grupo-list]");
   let visibleTotal = 0;
-  bodies.forEach((tbody) => {
-    const rows = tbody.querySelectorAll("tr");
+  lists.forEach((list) => {
+    const rows = list.querySelectorAll(".general-lb__row");
     rows.forEach((row) => {
-      const nameCell = row.querySelector(".standings-row__name");
-      const name = nameCell?.textContent ?? "";
+      const raw = row.querySelector(".general-lb__name")?.textContent ?? "";
+      const name = raw.replace(/^\d+\.\s*/, "");
       const show = matchFn(name, query);
       row.classList.toggle("is-hidden", !show);
       if (show) visibleTotal++;
     });
+    const divider = list.querySelector("[data-zone-divider]");
+    if (divider) {
+      const r6 = list.querySelector('.general-lb__row[data-pos="6"]:not(.is-hidden)');
+      const r7 = list.querySelector('.general-lb__row[data-pos="7"]:not(.is-hidden)');
+      divider.classList.toggle("is-hidden", Boolean(query) || !r6 || !r7);
+    }
   });
   const empty = panel.querySelector("#grupos-empty");
   empty?.classList.toggle("visually-hidden", visibleTotal > 0 || !query);

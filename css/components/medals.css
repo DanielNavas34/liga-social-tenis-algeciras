@@ -15,3 +15,21 @@
 .medal--bronze {
   color: var(--color-bronze);
 }
+
+html.motion-ready .row-animate .medal--shine {
+  animation: medalShine 0.95s ease 0.35s 1;
+}
+
+@keyframes medalShine {
+  0%,
+  100% {
+    filter: brightness(1);
+  }
+  45% {
+    filter: brightness(1.35) drop-shadow(0 0 3px currentColor);
+  }
+}
+
+html.reduce-motion .medal--shine {
+  animation: none !important;
+}

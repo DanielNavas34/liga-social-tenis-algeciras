@@ -21,6 +21,9 @@
   --color-table-head: #ffffff;
 
   --overlay-opacity: 0.55;
+  --hero-side-color: #4a3528;
+  --hero-focal-x: 58%;
+  --hero-focal-y: 42%;
   --hero-bg-image: none;
 
   --font-sans: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;

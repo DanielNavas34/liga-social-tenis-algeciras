@@ -51,7 +51,7 @@ export const PLAYERS = [
     setsPerdidos: 6,
     puntosGanados: 2,
     puntosParticipacion: 4,
-    puntos: 6,
+    puntos: 9,
   },
   {
     id: "g1-david-holgado",
@@ -63,7 +63,7 @@ export const PLAYERS = [
     setsPerdidos: 4,
     puntosGanados: 2,
     puntosParticipacion: 3,
-    puntos: 5,
+    puntos: 6,
   },
   {
     id: "g1-dani-guerrero",
@@ -75,7 +75,7 @@ export const PLAYERS = [
     setsPerdidos: 5,
     puntosGanados: 2,
     puntosParticipacion: 3,
-    puntos: 5,
+    puntos: 8,
   },
   {
     id: "g1-manolo-diaz",
@@ -99,7 +99,7 @@ export const PLAYERS = [
     setsPerdidos: 6,
     puntosGanados: 0,
     puntosParticipacion: 3,
-    puntos: 3,
+    puntos: 4,
   },
   {
     id: "g1-curro-rios",
@@ -171,7 +171,7 @@ export const PLAYERS = [
     setsPerdidos: 0,
     puntosGanados: 8,
     puntosParticipacion: 4,
-    puntos: 12,
+    puntos: 15,
   },
   {
     id: "g2-jesus-moraga",
@@ -183,7 +183,7 @@ export const PLAYERS = [
     setsPerdidos: 2,
     puntosGanados: 6,
     puntosParticipacion: 3,
-    puntos: 9,
+    puntos: 10,
   },
   {
     id: "g2-salvador-bordes",
@@ -339,7 +339,7 @@ export const PLAYERS = [
     setsPerdidos: 2,
     puntosGanados: 5,
     puntosParticipacion: 4,
-    puntos: 7,
+    puntos: 8,
   },
   {
     id: "g3-javier-blanco",
@@ -399,7 +399,7 @@ export const PLAYERS = [
     setsPerdidos: 2,
     puntosGanados: 4,
     puntosParticipacion: 3,
-    puntos: 5,
+    puntos: 7,
   },
   {
     id: "g3-jayro",
@@ -447,7 +447,7 @@ export const PLAYERS = [
     setsPerdidos: 0,
     puntosGanados: 10,
     puntosParticipacion: 5,
-    puntos: 15,
+    puntos: 18,
   },
   {
     id: "g4-manolo-mariscal",
@@ -471,7 +471,7 @@ export const PLAYERS = [
     setsPerdidos: 0,
     puntosGanados: 8,
     puntosParticipacion: 4,
-    puntos: 12,
+    puntos: 15,
   },
   {
     id: "g4-paco-marmol",
@@ -495,11 +495,11 @@ export const PLAYERS = [
     setsPerdidos: 8,
     puntosGanados: 4,
     puntosParticipacion: 6,
-    puntos: 9,
+    puntos: 10,
   },
   {
     id: "g4-andy",
-    nombre: "Andy",
+    nombre: "Andi",
     grupoId: "grupo-4",
     juegosGanados: 18,
     juegosPerdidos: 31,
@@ -507,7 +507,7 @@ export const PLAYERS = [
     setsPerdidos: 4,
     puntosGanados: 2,
     puntosParticipacion: 3,
-    puntos: 5,
+    puntos: 7,
   },
   {
     id: "g4-ivan-millan",
@@ -519,7 +519,7 @@ export const PLAYERS = [
     setsPerdidos: 4,
     puntosGanados: 2,
     puntosParticipacion: 3,
-    puntos: 5,
+    puntos: 8,
   },
   {
     id: "g4-daniel-hoyo",
@@ -531,7 +531,7 @@ export const PLAYERS = [
     setsPerdidos: 8,
     puntosGanados: 0,
     puntosParticipacion: 4,
-    puntos: 4,
+    puntos: 5,
   },
   {
     id: "g4-paco-contreras",
@@ -547,7 +547,7 @@ export const PLAYERS = [
   },
   {
     id: "g4-emilio",
-    nombre: "Emilio",
+    nombre: "Emilio Saez",
     grupoId: "grupo-4",
     juegosGanados: 12,
     juegosPerdidos: 1,
@@ -555,7 +555,7 @@ export const PLAYERS = [
     setsPerdidos: 0,
     puntosGanados: 2,
     puntosParticipacion: 1,
-    puntos: 3,
+    puntos: 6,
   },
   {
     id: "g4-paco-pavon",
@@ -579,6 +579,6 @@ export const PLAYERS = [
     setsPerdidos: 4,
     puntosGanados: 0,
     puntosParticipacion: 2,
-    puntos: 2,
+    puntos: 3,
   },
 ];
